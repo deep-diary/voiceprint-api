@@ -18,5 +18,9 @@ services:
     volumes:
       # 配置文件目录
       - ./data:/app/data
+      # 启动脚本
+      - ./entrypoint.sh:/app/entrypoint.sh
+    # 临时解决方案：使用启动脚本安装缺失的 libgomp1 库
+    entrypoint: ["/app/entrypoint.sh"]
 networks:
   default:
